@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -48,4 +51,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release upload v1 dist/XuperDescargas.apk --clobber --repo ${{ github.repository }} || \
-          gh release create v1 dist/XuperDescargas.apk --title "Xuper APKs v1" --notes "Descarga directa de Xuper y Xuper TV NF" --repo ${{ github.repository }}
+          gh release create v1 dist/XuperDescargas.apk --title "Xuper APKs v1" --notes "App para descargar los APKs de Xuper" --repo ${{ github.repository }}
