@@ -50,6 +50,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v1.3 --repo ${{ github.repository }} >/dev/null 2>&1 && \
-          gh release upload v1.3 dist/XuperDescargas.apk --clobber --repo ${{ github.repository }} || \
-          gh release create v1.3 dist/XuperDescargas.apk --title "Xuper Descargas v1.3" --notes "Iconos reales, Android TV/Google TV, horizontal y actualizable" --repo ${{ github.repository }}
+          gh release view v1.4 --repo ${{ github.repository }} >/dev/null 2>&1 && \
+          gh release upload v1.4 dist/XuperDescargas.apk --clobber --repo ${{ github.repository }} || \
+          gh release create v1.4 dist/XuperDescargas.apk --title "Xuper Descargas v1.4" --notes "Iconos reales, Android TV/Google TV, horizontal y actualizable" --repo ${{ github.repository }}

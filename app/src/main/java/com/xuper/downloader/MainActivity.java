@@ -82,9 +82,9 @@ public class MainActivity extends Activity {
                 "https://github.com/DivineDoll/xuper-apks/releases/download/v1/Xuper.apk",
                 "Xuper.apk", "xuper"));
         items.add(new AppItem("xuper_tv", "Xuper TV NF", "Para Android TV / Google TV",
-                "Edición NF para TV y TV Box, optimizada para pantallas grandes.",
+                "Edición NF para TV y TV Box, sin marcas de terceros en el icono.",
                 "v4.35.2", "52 MB",
-                "https://github.com/DivineDoll/xuper-apks/releases/download/v1/Xuper_Tv_NF.apk",
+                "https://github.com/DivineDoll/xuper-apks/releases/download/v2/Xuper_Tv_NF.apk",
                 "Xuper_Tv_NF.apk", "xuper_tv"));
 
         ScrollView scroll = new ScrollView(this);
