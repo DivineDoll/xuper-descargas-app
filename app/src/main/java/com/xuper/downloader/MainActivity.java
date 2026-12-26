@@ -424,7 +424,7 @@ public class MainActivity extends Activity {
 
     private void openInBrowser(String url) {
         try {
-            startActivity(new Intent(android.content.Intent.ACTION_VIEW, Uri.parse(url)));
+            startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse(url)));
         } catch (Exception e) {
             Toast.makeText(this, "No se pudo iniciar la descarga", Toast.LENGTH_LONG).show();
         }
