@@ -54,6 +54,8 @@ public class MainActivity extends Activity {
     private LinearLayout root;
     private LinearLayout updateBox;
     private LinearLayout cardsRow;
+    private final List<Button> allButtons = new ArrayList<>();
+    private Button chosenButton = null;
     private final Handler ui = new Handler(Looper.getMainLooper());
 
     private static class AppItem {
@@ -128,6 +130,8 @@ public class MainActivity extends Activity {
 
     private void render() {
         root.removeAllViews();
+        allButtons.clear();
+        chosenButton = null;
         boolean wide = isWide();
         boolean tv = isTv();
         int pad = dp(tv ? 36 : 24);
@@ -184,7 +188,7 @@ public class MainActivity extends Activity {
             bg.setCornerRadius(dp(8));
             ubtn.setBackground(bg);
             ubtn.setPadding(dp(14), dp(8), dp(14), dp(8));
-            ubtn.setOnClickListener(v -> startDownload(updateApkUrl, "XuperDescargas.apk"));
+            setupButton(ubtn, v -> startDownload(updateApkUrl, "XuperDescargas.apk"));
             updateBox.addView(ubtn);
             root.addView(updateBox);
             View gap = new View(this);
@@ -288,19 +292,48 @@ public class MainActivity extends Activity {
         btnBg.setColor(Color.parseColor("#E8EAED"));
         btnBg.setCornerRadius(dp(10));
         btn.setBackground(btnBg);
-        btn.setOnFocusChangeListener((v, focused) -> {
-            GradientDrawable g = new GradientDrawable();
-            g.setColor(focused ? Color.parseColor("#FFFFFF") : Color.parseColor("#E8EAED"));
-            g.setCornerRadius(dp(10));
-            if (focused) g.setStroke(dp(3), Color.parseColor("#4C8DFF"));
-            btn.setBackground(g);
-            btn.setScaleX(focused ? 1.02f : 1f);
-            btn.setScaleY(focused ? 1.02f : 1f);
-        });
-        btn.setOnClickListener(v -> startDownload(it.url, it.fileName));
+        setupButton(btn, v -> startDownload(it.url, it.fileName));
         card.addView(btn, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
         return card;
+    }
+
+    /** Contorno gris blanqueado cuando un botón toma foco o se elige (D-pad o toque). */
+    private void setupButton(Button btn, View.OnClickListener action) {
+        allButtons.add(btn);
+        applyButtonStyle(btn, false);
+        btn.setOnFocusChangeListener((v, focused) -> {
+            if (focused) chosenButton = btn;
+            refreshButtons();
+        });
+        btn.setOnTouchListener((v, event) -> {
+            chosenButton = btn;
+            refreshButtons();
+            return false;
+        });
+        btn.setOnClickListener(v -> {
+            chosenButton = btn;
+            refreshButtons();
+            action.onClick(v);
+        });
+    }
+
+    private void refreshButtons() {
+        for (Button b : allButtons) {
+            applyButtonStyle(b, b == chosenButton || b.hasFocus());
+        }
+    }
+
+    private void applyButtonStyle(Button btn, boolean marked) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(marked ? Color.parseColor("#F7F8FA") : Color.parseColor("#E8EAED"));
+        g.setCornerRadius(dp(10));
+        // Contorno gris blanqueado: sutil en reposo, marcado al elegirlo
+        g.setStroke(dp(marked ? 4 : 1),
+                Color.parseColor(marked ? "#DDE2EA" : "#AEB5C0"));
+        btn.setBackground(g);
+        btn.setScaleX(marked ? 1.02f : 1f);
+        btn.setScaleY(marked ? 1.02f : 1f);
     }
 
     private void fetchConfig() {
